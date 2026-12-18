@@ -1,6 +1,7 @@
 ---
 title: "Identity Lifecycle, Provisioning & Governance (IGA)"
 status: review
+asd_ste_reference: "Issue 9 (January 2025), consulted 2026-12-18 for plain-language guidance"
 reviewer: pending
 last_reviewed: null
 open_issues: "Independent review and connector, retention and emergency workflow validation pending"
@@ -99,7 +100,7 @@ prior hash -------------------+
 effect ledger ----------------------> reconcile and investigate gaps
 ```
 
-A hash chain without a retained trusted head can be rewritten and rehashed by an attacker who controls storage. An external checkpoint detects divergence for the anchored prefix. The interval after the last known checkpoint remains exposed to truncation unless there is independent evidence of its expected length. If a producer omits an event before it reaches the log, verify completeness by comparing effect receipts and outbox records. Record decision and actual delivery separately. For partitioned writers, maintain ordered sequences per stream and periodically publish a signed manifest or a transparency-style root covering stream heads. Use domain separation and unambiguous encoding. An audit record establishes what its producer reported and what was retained. Human attribution depends on custody and the evidence bound to the operation. [RFC 9162, Certificate Transparency v2, as an append-only verification example](https://www.rfc-editor.org/rfc/rfc9162.html)
+An attacker who controls storage can rewrite a hash chain and recalculate its hashes if you keep no trusted copy of the chain head. An external checkpoint detects divergence for the anchored prefix. An attacker can remove entries after the last known checkpoint unless you have independent evidence of how many entries to expect. If a producer omits an event before it reaches the log, verify completeness by comparing effect receipts and outbox records. Record decision and actual delivery separately. For partitioned writers, maintain ordered sequences per stream and periodically publish a signed manifest or a transparency-style root covering stream heads. Use domain separation and unambiguous encoding. An audit record establishes what its producer reported and what was retained. Human attribution depends on custody and the evidence bound to the operation. [RFC 9162, Certificate Transparency v2, as an append-only verification example](https://www.rfc-editor.org/rfc/rfc9162.html)
 
 A break-glass path should survive the dependency failures it is designed for. If normal federation or policy distribution is unavailable, define which local authorities and trust anchors can still attest and which actions they can approve. Use isolated recovery channels, limited activation and alerting. Test the workflow using harmless protected actions in a representative environment. Record required review, expiration and key or credential recovery. Preserve independent authority when a person has several accounts or roles.
 

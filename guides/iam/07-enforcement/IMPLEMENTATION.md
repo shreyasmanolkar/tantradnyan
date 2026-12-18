@@ -1,3 +1,8 @@
+---
+title: "Policy, row isolation and retrieval contracts"
+asd_ste_reference: "Issue 9 (January 2025), consulted 2026-12-18 for plain-language guidance"
+---
+
 # Policy, row isolation and retrieval contracts
 
 [Module 7](README.md) · [Evidence](RESEARCH.md) · [Master index](../README.md)
@@ -43,7 +48,7 @@ CREATE POLICY tenant_scope ON case_record
     WITH CHECK (tenant_id::text = current_setting('app.tenant_id', true));
 ```
 
-For the executable query path, begin a transaction and set the tenant with `SELECT set_config('app.tenant_id', $1, true)` using the canonical verified UUID text via the driver's parameter binding. Read or write only within that transaction, and commit or roll back before returning the connection. A missing setting or empty setting matches no canonical tenant UUID. Do not grant callers arbitrary SQL under that role. For large tables, also use a typed, indexed tenant predicate in application queries and check representative plans. If policies expand, preserve the tenant boundary as an independent restrictive condition or ensure every permissive branch repeats it. [PostgreSQL 18 Row Security Policies](https://www.postgresql.org/docs/18/ddl-rowsecurity.html), [PostgreSQL 18 Configuration Settings Functions](https://www.postgresql.org/docs/18/functions-admin.html#FUNCTIONS-ADMIN-SET)
+Begin a transaction. Set the tenant with `SELECT set_config('app.tenant_id', $1, true)`. Use the driver to bind the verified tenant UUID in canonical text form. Read or write only within that transaction. Commit or roll back before returning the connection. A missing setting or empty setting matches no canonical tenant UUID. Do not grant callers arbitrary SQL under that role. For large tables, also use a typed, indexed tenant predicate in application queries and check representative plans. If policies expand, preserve the tenant boundary as an independent restrictive condition or ensure every permissive branch repeats it. [PostgreSQL 18 Row Security Policies](https://www.postgresql.org/docs/18/ddl-rowsecurity.html), [PostgreSQL 18 Configuration Settings Functions](https://www.postgresql.org/docs/18/functions-admin.html#FUNCTIONS-ADMIN-SET)
 
 Run integration tests under actual runtime credentials. Cover missing context, reused connections after commit and rollback, cross-tenant updates that change the tenant field, identical object IDs per tenant, conflicting unique keys, owner and backup paths, functions and views, restore, and migrations with old and new policies. Measure latency and query plan behavior for both small and highly skewed tenants.
 

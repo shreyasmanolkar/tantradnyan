@@ -1,16 +1,21 @@
+---
+title: "Lab 1 — Cryptographic Identity, Signatures & Phishing-Resistant AuthN"
+asd_ste_reference: "Issue 9 (January 2025), consulted 2026-12-18 for plain-language guidance"
+---
+
 # Lab 1 — Cryptographic Identity, Signatures & Phishing-Resistant AuthN
 
 [Lab index](README.md) · [Cryptography](../03-cryptography/README.md) · [Authentication](../04-authentication/README.md) · [Federation](../05-federation/README.md)
 
-## 1. Lab Title, Domain & First-Principles Objective
+## 1. Goal
 
 Build a records-desk authentication service that converts fresh Ed25519 proof of possession into a server-side session and then a short-lived signed assertion for one internal API. Distinguish the credential's public-key binding, the proof transcript, TLS server identity, OAuth code redemption and the resource's authorization decision. In the browser extension, a WebAuthn RP verifies an origin-bound ceremony under its configured authenticator policy.
 
-## 2. The Scenario & Threat Model
+## 2. Scenario and threat model
 
-Ada enrolls one credential for the records desk. The browser-facing service can mint narrow authority for the records API. A copied proof should fail after consumption, a code needs the matching verifier and client binding, and the API accepts a token only under the intended issuer, type, audience and session. Assume an untrusted caller can submit arbitrary request fields. Trusted enrollment, custody of the issuer key and authenticated internal transport are explicit dependencies. The loopback exercise uses a software key and simulates application binding with a fixed transcript. Its origin string supplies no browser enforcement.
+Ada enrolls one credential for the records desk. The browser-facing service can issue a token with limited authority for the records API. Reject a copied proof after the service uses the challenge. When redeeming a code, check the matching verifier and the binding to the client. The API accepts a token only if its issuer, type, audience, and session meet the API’s requirements. Assume an untrusted caller can submit arbitrary request fields. Trusted enrollment, custody of the issuer key and authenticated internal transport are explicit dependencies. The loopback exercise uses a software key and simulates application binding with a fixed transcript. Its origin string supplies no browser enforcement.
 
-## 3. Architecture & Build Specifications
+## 3. Design and build requirements
 
 ```text
 fixture authenticator -> proof service -> opaque edge session
@@ -38,17 +43,17 @@ For the real WebAuthn extension, implement separate registration and assertion e
 
 Serve the browser flow behind TLS. Set up a local trust root and leaf with the intended host in its SAN for an isolated test domain. Configure the TLS verifier to build the certificate path to the configured anchor and verify the expected service name, dates, usages and intermediate constraints. Display the resulting peer identity separately from Ada's passkey identity. Never add your lab CA to a shared trust store. [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html), [RFC 8446](https://www.rfc-editor.org/rfc/rfc8446.html), [RFC 7636](https://www.rfc-editor.org/rfc/rfc7636.html)
 
-## 4. Intentionally Flawed "Broken Design" Challenge
+## 4. Design problem
 
 Review this proposed interface: “the validation service returns decoded claims, and the gateway validates signature, token purpose and expiry when needed.” Before reading the reference, draw the path from incoming bytes to resource access. Mark which statement each consumer is entitled to treat as verified, and which component must enforce the signed profile before any access decision. Identify the missing guarantee if one consumer routes on claims before verification, and if two workers consume the same successful challenge independently.
 
-## 5. Adversarial Red-Team Verification Suite
+## 5. Verification cases
 
 Run `node playground/iam/labs/01-proof/check.mjs` from the repository root. Expect seven checks. The runner makes actual requests to a local HTTP service on an ephemeral port. Concurrent submission of the same valid proof must yield exactly one success. The runner also checks mismatched PKCE binding, one-time code use, time expiry and logout while a second JWT is still live.
 
 For the browser integration, use fixtures for a wrong RP, origin, expired challenge, missing required UV and a mismatched user handle. Assert zero session writes on any rejected ceremony. For TLS use a test leaf for an unrelated hostname and an untrusted certificate chain. The browser or client must refuse the request before sending credentials. Complete one real authenticator enrollment and assertion as a positive control. These integration checks were not run in this workspace.
 
-## 6. Reference Solution & Hardening Checklist
+## 6. Reference solution and hardening checks
 
 - Expose verified identity only from the closed verification boundary. Separate decoded data from trusted claims in types and interfaces.
 - Bind every ceremony and code to its original transaction, and serialize consumption across pods with a conditional write or transaction.

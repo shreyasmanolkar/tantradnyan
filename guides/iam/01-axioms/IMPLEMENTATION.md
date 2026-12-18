@@ -1,3 +1,8 @@
+---
+title: "Decision and effect contracts"
+asd_ste_reference: "Issue 9 (January 2025), consulted 2026-12-18 for plain-language guidance"
+---
+
 # Decision and effect contracts
 
 [Module 1](README.md) · [Evidence](RESEARCH.md) · [Master index](../README.md)

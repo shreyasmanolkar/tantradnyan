@@ -1,3 +1,8 @@
+---
+title: "Cryptography evidence and review notes"
+asd_ste_reference: "Issue 9 (January 2025), consulted 2026-12-18 for plain-language guidance"
+---
+
 # Cryptography evidence and review notes
 
 [Chapter](README.md) · [Implementation](IMPLEMENTATION.md) · [Review](../REVIEW.md)
@@ -10,4 +15,4 @@
 | [RFC 8725](https://www.rfc-editor.org/rfc/rfc8725.html), [RFC 8705](https://www.rfc-editor.org/rfc/rfc8705.html), [RFC 9068](https://www.rfc-editor.org/rfc/rfc9068.html) | Safe JWT processing, mTLS confirmation, and JWT access-token profile. The local YAML expresses intent and needs adaptation to actual verifier configuration |
 | [PASETO specification](https://github.com/paseto-standard/paseto-spec), [Macaroons paper](https://research.google/pubs/macaroons-cookies-with-contextual-caveats-for-decentralized-authorization-in-the-cloud/), [Biscuit specification](https://doc.biscuitsec.org/reference/specifications) | Format-specific cryptographic protection and attenuation. Library support and interoperability require release-specific testing |
 
-A reviewer should confirm cryptographic profiles against actual dependency versions, hardware modules, and key policies. The lab covers authorization after the trust boundary. The integration exercises remain unexecuted.
+A reviewer should confirm cryptographic profiles against actual dependency versions, hardware modules, and key policies. The lab checks authorization after the trust boundary. The integration exercises are pending.

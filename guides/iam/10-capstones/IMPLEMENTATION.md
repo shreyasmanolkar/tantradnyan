@@ -1,3 +1,8 @@
+---
+title: "Blueprint build and verification workbook"
+asd_ste_reference: "Issue 9 (January 2025), consulted 2026-12-18 for plain-language guidance"
+---
+
 # Blueprint build and verification workbook
 
 [Module 10](README.md) · [Evidence](RESEARCH.md) · [Master index](../README.md)
@@ -26,6 +31,6 @@ Establish fresh synthetic identity and grant
  -> verify last unauthorized effect time and no stale-state revival
 ```
 
-For A, vary handling label, roster revision, credential validity, and approver identity. For B, vary tenant, case path, conflict selection and chunk revision. For C, vary actor peer ID, subject grant, audience, tool parameters and task epoch. For D, vary tenant route, provider issuer, partner sponsor and provisioning status. Include one positive variation per control, such as a legitimate new membership at a higher epoch or a successfully enrolled replacement credential. Document why a failed dependency should yield an authorization denial, an availability error, or bounded operation within a previously approved scope.
+In Blueprint A, vary the handling label, roster revision, credential validity, and approver identity. For B, vary tenant, case path, conflict selection and chunk revision. For C, vary actor peer ID, subject grant, audience, tool parameters and task epoch. For D, vary tenant route, provider issuer, partner sponsor and provisioning status. Include one positive variation per control, such as a legitimate new membership at a higher epoch or a successfully enrolled replacement credential. Document why a failed dependency should yield an authorization denial, an availability error, or bounded operation within a previously approved scope.
 
 Reconstruct each test using source and decision revisions plus effect receipts. Keep metrics grouped by enforcement surface and policy class. A path that failed closed may meet its security requirement and miss its availability objective. Treat both measurements as release criteria for the deployment. The [acceptance exercise](../01-axioms/IMPLEMENTATION.md), [policy exercise](../06-authorization/IMPLEMENTATION.md) and [revocation exercise](../08-revocation/IMPLEMENTATION.md) establish selected component properties. The blueprint test matrix describes integrated checks still required.

@@ -1,16 +1,21 @@
+---
+title: "Lab 5 — Secure AI & Pre-Filtered RAG Pipeline"
+asd_ste_reference: "Issue 9 (January 2025), consulted 2026-12-18 for plain-language guidance"
+---
+
 # Lab 5 — Secure AI & Pre-Filtered RAG Pipeline
 
 [Lab index](README.md) · [Retrieval and enforcement](../07-enforcement/README.md)
 
-## 1. Lab Title, Domain & First-Principles Objective
+## 1. Goal
 
 Build a retrieval pipeline whose candidate universe is the set of document versions the verified principal can read. Prove that ranking, loading chunks, generating an answer, and starting a response each obey the disclosure boundary. A citation provides evidence only when it references authorized source text and supports what the response says.
 
-## 2. The Scenario & Threat Model
+## 2. Scenario and threat model
 
 Two legal clients use the same search service. Even within one tenant, a matter wall excludes some records. An untrusted caller supplies a question or query vector. A stale index may still list withdrawn sources, a misconfigured retriever can return another tenant's IDs, and a model can invent a citation. Trust the current policy authority and authenticate the service that loads content. Treat documents and model output as untrusted inputs.
 
-## 3. Architecture & Build Specifications
+## 3. Design and build requirements
 
 ```text
 Ingest -> canonical tenant/document/version -> chunk + embed -> scoped index
@@ -25,17 +30,17 @@ Caller -> verify principal -> PDP resolves authorized versions -> exact rank
 4. Implement the adapters in [pipeline.mjs](../../../playground/iam/labs/05-rag/pipeline.mjs). The loader rechecks current access and exact identity before returning any text to the model. The model adapter returns only a source ID and quoted excerpt per response item. The gate validates every item, buffers output, and sends only verified excerpts. For free-form synthesis, add checked claim-to-source support and policy review before disclosure.
 5. Revalidate the authorization revision at release. Implement the send adapter as the PEP, with release fencing when revocation must be ordered against the effect. For streaming a validated response, bound and recheck active delivery according to policy. Avoid releasing model tokens before verification.
 
-## 4. Intentionally Flawed "Broken Design" Challenge
+## 4. Design problem
 
 A proposal fetches a global top K, passes it to a reranker, and removes inaccessible source IDs only when rendering citations. Trace every component that can observe the result, then mark the first disclosure and the first point where authorized-only ranking becomes impossible with the remaining data.
 
-## 5. Adversarial Red-Team Verification Suite
+## 5. Verification cases
 
 Run `node playground/iam/labs/05-rag/check.mjs`. The executable model checks scope propagation, cross-tenant rejection, unavailable authorized content, fabricated quote, unknown source, and a late revision change. Verify that only the positive fixture emits output.
 
 In PostgreSQL, seed an eligible R7 embedding far from the query and ineligible T2 and same-tenant other-matter vectors at distance zero. With limit one, the returned ID must be R7. Repeat with a scope that contains only a newer version, a tenant context absent, and a wall removed during generation. Inspect the model input, response body, logs and exposed counts. pgvector and actual model integration were not exercised here.
 
-## 6. Reference Solution & Hardening Checklist
+## 6. Reference solution and hardening checks
 
 - Use the same tenant and matter rules for ingestion, ranking, load, prompt, cache, citation and export paths.
 - Keep source identity versioned and confirm current authority before reading body text. Never use vector metadata as the only authority.

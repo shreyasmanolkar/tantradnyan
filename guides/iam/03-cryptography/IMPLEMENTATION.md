@@ -1,3 +1,8 @@
+---
+title: "Verifier profiles and key operations"
+asd_ste_reference: "Issue 9 (January 2025), consulted 2026-12-18 for plain-language guidance"
+---
+
 # Verifier profiles and key operations
 
 [Module 3](README.md) · [Evidence](RESEARCH.md) · [Master index](../README.md)

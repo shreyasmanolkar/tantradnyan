@@ -1,3 +1,8 @@
+---
+title: "Learning and implementation dependencies"
+asd_ste_reference: "Issue 9 (January 2025), consulted 2026-12-18 for plain-language guidance"
+---
+
 # Learning and implementation dependencies
 
 [Master index](README.md) · [Review](REVIEW.md)
@@ -16,4 +21,4 @@ Start with the [decision and effect contracts](01-axioms/IMPLEMENTATION.md) to i
 
 Continue through [authentication](04-authentication/README.md) to establish fresh user and workload evidence, then [federation](05-federation/README.md) to follow issuer and audience constraints across trust domains. Use [authorization models](06-authorization/README.md) to combine roles, relationships and context into a resource decision. The [policy exercise](../../playground/iam/policies/demo.py) requires Python 3.9 or later.
 
-Follow [policy enforcement](07-enforcement/README.md) into databases and retrieval, then [revocation](08-revocation/README.md) to define freshness and stop times. The [revocation exercise](../../playground/iam/revocation/demo.py) requires Python 3.7 or later. Use [governance](09-governance/README.md) to supply and reconcile lifecycle facts across those enforcement paths. The [four capstones](10-capstones/README.md) depend on all preceding modules. Their [verification workbook](10-capstones/IMPLEMENTATION.md) ties the component exercises to the remaining deployment checks.
+Read [policy enforcement](07-enforcement/README.md) to see how databases and retrieval systems enforce access decisions. Then use [revocation](08-revocation/README.md) to set limits on the age of authorization data and the time it takes to stop access. The [revocation exercise](../../playground/iam/revocation/demo.py) requires Python 3.7 or later. Use [governance](09-governance/README.md) to supply and reconcile lifecycle facts across those enforcement paths. The [four capstones](10-capstones/README.md) depend on all preceding modules. Their [verification workbook](10-capstones/IMPLEMENTATION.md) ties the component exercises to the remaining deployment checks.

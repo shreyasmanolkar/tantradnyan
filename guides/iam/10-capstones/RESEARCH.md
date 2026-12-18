@@ -1,3 +1,8 @@
+---
+title: "Capstone evidence and review notes"
+asd_ste_reference: "Issue 9 (January 2025), consulted 2026-12-18 for plain-language guidance"
+---
+
 # Capstone evidence and review notes
 
 [Chapter](README.md) · [Implementation](IMPLEMENTATION.md) · [Review](../REVIEW.md)
@@ -9,4 +14,4 @@
 | C | [SPIRE concepts](https://spiffe.io/docs/latest/spire-about/spire-concepts/) and [RFC 8693](https://www.rfc-editor.org/rfc/rfc8693.html) ground workload trust and exchange mechanics. Task scopes and tool enforcement are local design |
 | D | [WebAuthn Level 3](https://www.w3.org/TR/webauthn-3/), [OIDC Core](https://openid.net/specs/openid-connect-core-1_0.html) and [SCIM protocol](https://www.rfc-editor.org/rfc/rfc7644.html) ground credential, federation and provisioning operations. The trust bridge and session model need deployment verification |
 
-No integrated blueprint deployment or independent assurance review was performed. The companion workbook states the evidence each real deployment would need.
+An integrated deployment and an independent assurance review are pending for each design. Use the companion workbook to identify what to verify in each deployment.

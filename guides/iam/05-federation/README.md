@@ -1,6 +1,7 @@
 ---
 title: "Federation & Delegated Authorization Protocols (The Wire Layer)"
 status: review
+asd_ste_reference: "Issue 9 (January 2025), consulted 2026-12-18 for plain-language guidance"
 reviewer: pending
 last_reviewed: null
 open_issues: "Independent technical review and protocol interoperability exercises pending"
@@ -91,7 +92,7 @@ SP           : apply explicit unsolicited-response policy and replay checks
 
 SP-initiated SSO can correlate `InResponseTo` to an outstanding request bound to a browser session and tenant connection. An IdP-initiated login lacks this SP-created transaction. Enable it only with an explicit connection policy, fixed trusted destinations, replay prevention, and a safe account and tenant selection experience. Treat RelayState as a correlation handle or validated local route. Avoid using assertion fields for broad tenant or administrator assignment without local mapping.
 
-XML Signature canonicalizes data for digest and signature processing and references signed elements by configured rules. A valid signature over one element gives no assurance about another element selected for application processing. XML Signature Wrapping exploits a mismatch between the verifier's element and the application's consumed element. Use a maintained SAML library and consume the verified assertion or response-derived object. Enforce the configured signed-element profile, reject ambiguous IDs and unsupported transforms, and disable external resource resolution in the parser. Verify issuer and key from metadata, destination and bearer recipient, audience, time bounds, and replay status. When encryption is used, enforce the required issuer signature policy separately. [W3C XML Signature 1.1](https://www.w3.org/TR/xmldsig-core1/), [Somorovsky et al., SAML security analysis (2012)](https://www.usenix.org/conference/usenixsecurity12/technical-sessions/presentation/somorovsky)
+XML Signature canonicalizes data for digest and signature processing and references signed elements by configured rules. A valid signature over one element gives no assurance about another element selected for application processing. XML Signature Wrapping takes advantage of a mismatch between the element the verifier checks and the element the application uses. Use a maintained SAML library and consume the verified assertion or response-derived object. Enforce the configured signed-element profile, reject ambiguous IDs and unsupported transforms, and disable external resource resolution in the parser. Verify issuer and key from metadata, destination and bearer recipient, audience, time bounds, and replay status. If the message uses encryption, also enforce the required issuer signature policy. [W3C XML Signature 1.1](https://www.w3.org/TR/xmldsig-core1/), [Somorovsky et al., SAML security analysis (2012)](https://www.usenix.org/conference/usenixsecurity12/technical-sessions/presentation/somorovsky)
 
 ## 5.4 Advanced Token Patterns
 

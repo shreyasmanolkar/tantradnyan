@@ -1,3 +1,8 @@
+---
+title: "Authentication service contracts"
+asd_ste_reference: "Issue 9 (January 2025), consulted 2026-12-18 for plain-language guidance"
+---
+
 # Authentication service contracts
 
 [Module 4](README.md) · [Evidence](RESEARCH.md) · [Master index](../README.md)
@@ -21,7 +26,7 @@ POST /auth/webauthn/finish  -> load pending ceremony
 POST /exports               -> check event class and age, then access policy
 ```
 
-For account-first login, reject a returned credential that belongs to another principal even when its signature verifies. For discoverable login, map the credential and user handle to the same enrolled subject. When validating a response, compare against the original ceremony, including any UV requirement, before session issuance. On concurrent valid completions, make the challenge-consumption write conditional on unused status and expiry. Observability should include reason categories and timing without challenge values, biometric data or reusable credentials. [WebAuthn Level 3 §§6–7](https://www.w3.org/TR/webauthn-3/)
+For account-first login, reject a returned credential that belongs to another principal even when its signature verifies. For discoverable login, map the credential and user handle to the same enrolled subject. When validating a response, compare against the original ceremony, including any UV requirement, before session issuance. If two valid responses arrive at once, consume the challenge only if it is unused and has yet to expire. Record outcome categories and timing. Exclude challenge values, biometric data, and reusable credentials. [WebAuthn Level 3 §§6–7](https://www.w3.org/TR/webauthn-3/)
 
 ## Set an explicit operating profile
 

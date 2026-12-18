@@ -1,6 +1,7 @@
 ---
 title: "Identity Taxonomy & Principal Modeling"
 status: review
+asd_ste_reference: "Issue 9 (January 2025), consulted 2026-12-18 for plain-language guidance"
 reviewer: pending
 last_reviewed: null
 open_issues: "Independent technical review pending"
@@ -55,9 +56,9 @@ Avoid merging guest history into an employee account solely because contact deta
 
 ## 2.3 Non-Human Identities (NHI) & Workloads
 
-**Secret Zero** is the bootstrapping problem. Before a workload can fetch a credential, an authority must establish why that process should receive it. Issuing dynamically can eliminate a long-lived application secret in configuration. Trust moves to a platform, an enrollment procedure, a hardware credential, or another root that the issuer already trusts.
+**Secret Zero** is the problem of deciding whether to issue a workload its first credential. The issuer needs evidence that identifies the workload before it can issue that credential. Issuing credentials on demand can remove the need to store a long-lived secret in the application configuration. The issuer still needs a basis for trust, such as a platform identity, an enrollment procedure, or a hardware credential.
 
-In a secure facility, an inventory authority admits a maintenance device with a serial number, custody record, and inspection history. The facility can grant a narrow maintenance slot. A device's self-reported label supplies little assurance on its own.
+In a secure facility, an inventory authority admits a maintenance device with a serial number, custody record, and inspection history. The facility can authorize specific maintenance work for a limited time. A device's self-reported label supplies little assurance on its own.
 
 ```text
 Platform or device trust anchor

@@ -1,6 +1,7 @@
 ---
 title: "Cryptographic Foundations of Identity"
 status: review
+asd_ste_reference: "Issue 9 (January 2025), consulted 2026-12-18 for plain-language guidance"
 reviewer: pending
 last_reviewed: null
 open_issues: "Independent cryptography and implementation review pending"
@@ -81,7 +82,7 @@ Store -> ciphertext, nonce, tag, wrapped DEK, key version, metadata
 Read  -> authorize -> KMS unwrap -> verify AEAD with expected metadata
 ```
 
-Think of a sealed record container with a local key kept inside a separate custodian's controlled locker. In software, bind the ciphertext to canonical tenant, object, and schema metadata through associated data. Where supported, also bind key wrapping to an explicit context. Supply expected metadata from authoritative context at read time. Rewrapping a DEK can migrate KEKs without rewriting ciphertext. Suspected DEK exposure instead requires a new DEK and re-encryption for data still under control. Keep old KEK versions until migration and backup recovery checks pass. Disable or retire them under an explicit retention process. Test that reading an encrypted record under the wrong tenant context fails and that a key service outage stops controlled decryption. Track unwrap failures, stale key versions, and tested restore coverage. [Google Cloud KMS, Envelope Encryption](https://docs.cloud.google.com/kms/docs/envelope-encryption)
+Think of a sealed record container with a local key kept inside a separate custodian's controlled locker. In software, bind the ciphertext to canonical tenant, object, and schema metadata through associated data. Where supported, also bind key wrapping to an explicit context. When reading the record, get the expected metadata from a trusted source. Rewrapping a DEK can migrate KEKs without rewriting ciphertext. If you suspect that someone obtained the data encryption key (DEK), create a new DEK and re-encrypt the data you still control. Keep old KEK versions until migration and backup recovery checks pass. Disable or retire them under an explicit retention process. Test that reading an encrypted record under the wrong tenant context fails and that a key service outage stops controlled decryption. Track key unwrap failures and outdated key versions. Record which backups you have successfully restored in tests. [Google Cloud KMS, Envelope Encryption](https://docs.cloud.google.com/kms/docs/envelope-encryption)
 
 ## 3.3 Hardware Roots of Trust
 

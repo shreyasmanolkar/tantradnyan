@@ -1,3 +1,8 @@
+---
+title: "IAM coverage and review"
+asd_ste_reference: "Issue 9 (January 2025), consulted 2026-12-18 for plain-language guidance"
+---
+
 # IAM coverage and review
 
 Status **review**. Authoring review by Codex on 2026-12-18. Independent IAM and cryptography review remains pending.
@@ -27,4 +32,4 @@ The navigation check covered internal Markdown file targets, code fences, traili
 
 ## Engineering lab validation
 
-The [lab index](labs/README.md) links the first four build exercises and their checks. Node v26.7.0 passed seven HTTP proof and code checks, six envelope assertions, six quorum assertions, and nine relationship and disclosure assertions. The HTTP run used an ephemeral IPv4 loopback listener. The core proofs use software keys. PostgreSQL integration, browser and authenticator behavior, OPA evaluation, and OpenFGA serving were specified for the learner's environment and were not executed here. The four later labs also passed their Node v26.7.0 executable reference checks for scoped retrieval and citations, delegated claims and mid-batch stop, SCIM state and missed-signal handling, and partner step-up and release checks. Their pgvector, actual model, mTLS/RFC 8693 issuer, SCIM HTTP, Redis, WebSocket, OIDC, WebAuthn, network and PDF integration procedures remain unexecuted here. The simulated revocation clock does not establish a wall-clock latency result.
+The [lab index](labs/README.md) links the first four build exercises and their checks. Node v26.7.0 passed seven HTTP proof and code checks, six envelope assertions, six quorum assertions, and nine relationship and disclosure assertions. The HTTP test listened on a temporary IPv4 loopback port. The core proofs use software keys. PostgreSQL integration, browser and authenticator behavior, OPA evaluation, and OpenFGA serving were specified for the learner's environment and were not executed here. The four later labs also passed their Node v26.7.0 executable reference checks for scoped retrieval and citations, delegated claims and mid-batch stop, SCIM state and missed-signal handling, and partner step-up and release checks. Their pgvector, actual model, mTLS/RFC 8693 issuer, SCIM HTTP, Redis, WebSocket, OIDC, WebAuthn, network and PDF integration procedures remain unexecuted here. The revocation test uses a simulated clock. Measure elapsed revocation time in a live integration.

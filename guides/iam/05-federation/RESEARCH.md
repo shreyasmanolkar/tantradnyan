@@ -1,3 +1,8 @@
+---
+title: "Federation evidence and review notes"
+asd_ste_reference: "Issue 9 (January 2025), consulted 2026-12-18 for plain-language guidance"
+---
+
 # Federation evidence and review notes
 
 [Chapter](README.md) · [Implementation](IMPLEMENTATION.md) · [Review](../REVIEW.md)
@@ -10,4 +15,4 @@
 | [RFC 8693](https://www.rfc-editor.org/rfc/rfc8693.html), [RFC 8705](https://www.rfc-editor.org/rfc/rfc8705.html), [RFC 9449](https://www.rfc-editor.org/rfc/rfc9449.html) | Exchange and sender-constraint mechanics. The resource and issuer define authorization and revocation policy |
 | [NIST SP 800-63C-4](https://pages.nist.gov/800-63-4/sp800-63c.html) | Federation assurance and trust agreements. The chapter's B2B2B sponsorship model is illustrative |
 
-Pending independent review and a protocol matrix covering configured providers, multiple issuers, browser initiation patterns, key rollover and token sender binding.
+Independent review is pending. Test the configured providers, including multiple issuers, ways to start the browser flow, signing key rotation, and token sender binding.

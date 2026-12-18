@@ -1,3 +1,8 @@
+---
+title: "Principal store and delegation contracts"
+asd_ste_reference: "Issue 9 (January 2025), consulted 2026-12-18 for plain-language guidance"
+---
+
 # Principal store and delegation contracts
 
 [Module 2](README.md) · [Evidence](RESEARCH.md) · [Master index](../README.md)
@@ -51,6 +56,6 @@ Agent <--- bound delegated token
 Agent ---> Tool API -> live check -> acceptance transaction
 ```
 
-The issuer records what authority it establishes at exchange time. The tool's receiver validates token purpose and source, checks the subject and actor mapping, compares task parameters to canonical resource and destination, and evaluates live grants. If tool plans fan out, issue narrowly scoped child grants where needed and propagate cancellation through the authoritative task state. Preserve the initiating subject and immediate authenticated actor through asynchronous messages. A new worker authenticates itself and proves its role in the task before it can exercise the task grant. [RFC 8693, OAuth Token Exchange](https://www.rfc-editor.org/rfc/rfc8693.html)
+At token exchange, the issuer records the authority it grants. The tool's receiver validates token purpose and source, checks the subject and actor mapping, compares task parameters to canonical resource and destination, and evaluates live grants. If a plan delegates work to several tools, issue a child grant for each tool that needs one. Limit each grant to the assigned work. Record cancellation in the authoritative task state and propagate it to child tasks. Preserve the initiating subject and immediate authenticated actor through asynchronous messages. A new worker authenticates itself and proves its role in the task before it can exercise the task grant. [RFC 8693, OAuth Token Exchange](https://www.rfc-editor.org/rfc/rfc8693.html)
 
 Distinguish service restart from identity replacement. On restart, a worker obtains a new short-lived credential for its existing service identity. If the identity was compromised, disable or quarantine it, stop dependent work, replace compromised keys and bindings, and reassess registrations. Exercise both paths. A troubleshooting record should include which authority accepted the issuer, whether the trusted workload selector matched, the task revision at exchange and execution, and whether tenant mapping yielded an active membership. Keep raw credentials out of that record.

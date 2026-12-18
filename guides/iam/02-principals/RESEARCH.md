@@ -1,3 +1,8 @@
+---
+title: "Principal-model evidence and review notes"
+asd_ste_reference: "Issue 9 (January 2025), consulted 2026-12-18 for plain-language guidance"
+---
+
 # Principal-model evidence and review notes
 
 [Chapter](README.md) · [Implementation](IMPLEMENTATION.md) · [Review](../REVIEW.md)

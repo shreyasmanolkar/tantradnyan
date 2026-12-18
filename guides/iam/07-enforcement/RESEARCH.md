@@ -1,3 +1,8 @@
+---
+title: "Enforcement evidence and review notes"
+asd_ste_reference: "Issue 9 (January 2025), consulted 2026-12-18 for plain-language guidance"
+---
+
 # Enforcement evidence and review notes
 
 [Chapter](README.md) · [Implementation](IMPLEMENTATION.md) · [Review](../REVIEW.md)
@@ -9,4 +14,4 @@
 | [pgvector filtering](https://github.com/pgvector/pgvector#filtering) and [Qdrant filtering](https://qdrant.tech/documentation/search/filtering/) | Product-specific search constraints. Recheck index behavior with the chosen release and data distribution |
 | [NIST SP 800-88 Rev. 2](https://csrc.nist.gov/pubs/sp/800/88/r2/final) | Cryptographic erasure and sanitization scope. Actual plaintext and key custody determine recoverability |
 
-Pending independent review, database RLS checks and end-to-end retrieval boundary validation.
+Independent review is pending. Test database row-level security (RLS) and verify that access checks hold throughout retrieval.

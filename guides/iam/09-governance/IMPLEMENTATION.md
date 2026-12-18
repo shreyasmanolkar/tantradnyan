@@ -1,3 +1,8 @@
+---
+title: "Lifecycle, SCIM and audit contracts"
+asd_ste_reference: "Issue 9 (January 2025), consulted 2026-12-18 for plain-language guidance"
+---
+
 # Lifecycle, SCIM and audit contracts
 
 [Module 9](README.md) · [Evidence](RESEARCH.md) · [Master index](../README.md)
@@ -28,7 +33,7 @@ If-Match: W/"v14"
 }
 ```
 
-Use the actual server-issued resource ID and version, and send conditional requests when the target supports them. Authenticate the provisioner under a tenant-scoped connection. On a precondition conflict, reload the resource and check the latest desired state. Map `active:false` to the documented local disable policy before acknowledging such a guarantee. Group changes need the same authoritative scope and version treatment. After ambiguous create, use exact scoped binding lookup and reconcile before retry. [RFC 7644 §§3.4–3.6 and 3.14](https://www.rfc-editor.org/rfc/rfc7644.html)
+Use the resource ID and version that the server issued. Send conditional requests if the target supports them. Authenticate the provisioner under a tenant-scoped connection. On a precondition conflict, reload the resource and check the latest desired state. Map `active:false` to the documented local disable policy before acknowledging such a guarantee. Group changes need the same authoritative scope and version treatment. If the result of a create request is unclear, look up the exact binding within its scope. Reconcile the result with the desired state before you retry. [RFC 7644 §§3.4–3.6 and 3.14](https://www.rfc-editor.org/rfc/rfc7644.html)
 
 ## Audit verification contract
 

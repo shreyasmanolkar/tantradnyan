@@ -1,6 +1,7 @@
 ---
 title: "Session Management, State & Distributed Revocation"
 status: review
+asd_ste_reference: "Issue 9 (January 2025), consulted 2026-12-18 for plain-language guidance"
 reviewer: pending
 last_reviewed: null
 open_issues: "Independent review and distributed latency, partition and recovery validation pending"
@@ -35,7 +36,7 @@ Browser -- opaque cookie --> Edge gateway -- check --> Session authority
 | --- | --- | --- |
 | Opaque edge session | High-entropy secret handle resolves to state. Server controls validity and rotates on login or privilege change | Easy to revoke at the edge, subject to read consistency and caches. Store a keyed or cryptographic lookup digest where suitable and never log the cookie |
 | Short-lived internal JWT | Local validity check against issuer key and claim profile | Improves routing and verification independence. Withdrawn grants can persist until expiry unless the receiver checks live state or revocation evidence |
-| Opaque token at every protected hop | Introspect status and metadata with an authenticated resource server | Tighter centralized control with fresh reads. Additional latency and infrastructure coupling. Cached active replies add a stale window |
+| Opaque token at every protected hop | Introspect status and metadata with an authenticated resource server | Tighter centralized control with fresh reads. Additional latency and infrastructure coupling. A cached active reply can delay detection of revocation |
 | Sender-constrained token | Client also proves possession of the bound key | Narrows replay exposure. Key compromise, live sessions and stale grants remain separate concerns |
 
 Use appropriate `Secure`, `HttpOnly`, and `SameSite` cookie settings for the application. Implement CSRF protection for cookie-authenticated state changes. Rotate the session identifier at authentication or scope transitions, enforce idle and absolute timeouts server-side, and prevent a pre-authentication identifier from inheriting authenticated state. A deliberate logout invalidates relevant server-side state and expires the browser cookie. Closing a browser or deleting a cookie alone conveys no revocation to another holder of a copied credential. For OAuth, token revocation and introspection have distinct interfaces, and caching or propagation affects actual enforcement. [NIST SP 800-63B-4, Session Management](https://pages.nist.gov/800-63-4/sp800-63b.html), [RFC 7009](https://www.rfc-editor.org/rfc/rfc7009.html), [RFC 7662](https://www.rfc-editor.org/rfc/rfc7662.html)
@@ -85,7 +86,7 @@ Receiver -> validate issuer/audience/type -> resolve subject scope
          -> reconcile with authority after loss or restart
 ```
 
-Validate protocol and stream configuration, signature, intended recipient, trusted event types, and subject identifier mapping. Authenticate transport according to the profile. Store received events before acknowledging successful durable intake where supported by the deployment. Deduplicate by appropriate issuer and event ID. Treat timestamps as event data, not a universal monotonic sequence. When the signal source lacks a comparable application revision, consult authoritative state rather than applying old or conflicting events blindly. Use replay, reconciliation and periodic state checks to recover from pauses and sequence gaps. [SSF 1.0](https://openid.net/specs/openid-sharedsignals-framework-1_0-final.html), [CAEP 1.0](https://openid.net/specs/openid-caep-1_0-final.html), [RFC 8417](https://www.rfc-editor.org/rfc/rfc8417.html), [RFC 8935](https://www.rfc-editor.org/rfc/rfc8935.html), [RFC 8936](https://www.rfc-editor.org/rfc/rfc8936.html)
+Validate protocol and stream configuration, signature, intended recipient, trusted event types, and subject identifier mapping. Authenticate transport according to the profile. Store received events before acknowledging successful durable intake where supported by the deployment. Deduplicate by appropriate issuer and event ID. Treat timestamps as event data, not a universal monotonic sequence. When the signal source lacks a comparable application revision, consult authoritative state rather than applying old or conflicting events blindly. After a pause or a gap in the sequence, replay events where possible, compare local state with the authority, and check that state periodically. [SSF 1.0](https://openid.net/specs/openid-sharedsignals-framework-1_0-final.html), [CAEP 1.0](https://openid.net/specs/openid-caep-1_0-final.html), [RFC 8417](https://www.rfc-editor.org/rfc/rfc8417.html), [RFC 8935](https://www.rfc-editor.org/rfc/rfc8935.html), [RFC 8936](https://www.rfc-editor.org/rfc/rfc8936.html)
 
 | Design goal | Enforcement design |
 | --- | --- |

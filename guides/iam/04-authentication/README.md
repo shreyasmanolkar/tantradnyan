@@ -1,6 +1,7 @@
 ---
 title: "Authentication (AuthN) Mechanics & Factors"
 status: review
+asd_ste_reference: "Issue 9 (January 2025), consulted 2026-12-18 for plain-language guidance"
 reviewer: pending
 last_reviewed: null
 open_issues: "Independent technical review and interoperability exercises pending"
@@ -91,7 +92,7 @@ Braces denote handshake messages encrypted after ServerHello in this full handsh
 
 In a restricted facility, a dispatch desk verifies the courier's badge and the courier checks the receiving office's authority before handing off records. Badge issuance can depend on a prior inspection and registration, just as workload enrollment depends on platform evidence. The courier still needs approval for the parcel.
 
-SPIFFE defines workload identities, trust domains, and SPIFFE Verifiable Identity Documents (SVIDs). An X.509-SVID carries the SPIFFE ID as a URI identity and supports private-key possession over TLS. A JWT-SVID has a different validation profile and does not by itself provide the private-key proof of an X.509-SVID handshake. SPIRE implements workload and node attestation and credential issuance. Node attestation establishes the agent's admission. Workload attestation maps attributes observed for a local caller to an approved workload registration. Treat host integrity, selector strength, and access to the Workload API as part of the trust boundary. [SPIRE Concepts](https://spiffe.io/docs/latest/spire-about/spire-concepts/), [SPIFFE Workload API](https://github.com/spiffe/spiffe/blob/main/standards/SPIFFE_Workload_API.md)
+SPIFFE defines workload identities, trust domains, and SPIFFE Verifiable Identity Documents (SVIDs). An X.509-SVID carries the SPIFFE ID as a URI identity and supports private-key possession over TLS. A JWT-SVID has a different validation profile and does not by itself provide the private-key proof of an X.509-SVID handshake. SPIRE implements workload and node attestation and credential issuance. SPIRE uses node attestation to decide whether to admit the agent. During workload attestation, SPIRE compares attributes it observes for the local caller with an approved workload registration. Treat host integrity, selector strength, and access to the Workload API as part of the trust boundary. [SPIRE Concepts](https://spiffe.io/docs/latest/spire-about/spire-concepts/), [SPIFFE Workload API](https://github.com/spiffe/spiffe/blob/main/standards/SPIFFE_Workload_API.md)
 
 ```text
 Node evidence -> SPIRE server admits agent -> local workload selector match

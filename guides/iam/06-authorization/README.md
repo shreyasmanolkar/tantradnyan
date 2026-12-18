@@ -1,6 +1,7 @@
 ---
 title: "The 7 Access Control Models (Authorization Theory)"
 status: review
+asd_ste_reference: "Issue 9 (January 2025), consulted 2026-12-18 for plain-language guidance"
 reviewer: pending
 last_reviewed: null
 open_issues: "Independent technical review and production policy engine validation pending"
@@ -48,7 +49,7 @@ Confidentiality                         Integrity
       Low                                    Low
 ```
 
-The rows describe simplified rules for an explicit active subject label. The original models describe broader state and operation properties, and Biba gives multiple integrity policies. A read-modify-write operation must satisfy every applicable predicate. A subject at high confidentiality and high integrity may need a separate trusted transition for data crossing either boundary. Declassification and integrity endorsement are tightly governed actions with distinct authority and an audit trail. Label and check copies, queues, caches, logs, model inputs, output destinations, and metadata. A correct label comparison cannot control flows the architecture never mediates. [Bell and LaPadula technical report listing](https://cisre.egr.uh.edu/resources/reading-list/), [Biba, Integrity Considerations for Secure Computer Systems (1977)](https://www.cerias.purdue.edu/apps/reports_and_papers/view/2834/)
+The table gives simplified rules for a subject with an explicit active label. The original models describe broader state and operation properties, and Biba gives multiple integrity policies. A read-modify-write operation must satisfy every applicable predicate. A subject at high confidentiality and high integrity may need a separate trusted transition for data crossing either boundary. Declassification and integrity endorsement are tightly governed actions with distinct authority and an audit trail. Label and check copies, queues, caches, logs, model inputs, output destinations, and metadata. The label comparison controls a flow only if the system checks the labels on that path. [Bell and LaPadula technical report listing](https://cisre.egr.uh.edu/resources/reading-list/), [Biba, Integrity Considerations for Secure Computer Systems (1977)](https://www.cerias.purdue.edu/apps/reports_and_papers/view/2834/)
 
 ## 6.3 Compartmentalization & Need-to-Know
 

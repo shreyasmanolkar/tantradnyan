@@ -1,3 +1,8 @@
+---
+title: "Federation and token exchange contracts"
+asd_ste_reference: "Issue 9 (January 2025), consulted 2026-12-18 for plain-language guidance"
+---
+
 # Federation and token exchange contracts
 
 [Module 5](README.md) · [Evidence](RESEARCH.md) · [Master index](../README.md)
@@ -29,7 +34,7 @@ SAML ACS:
     resolve local subject binding and membership
 ```
 
-A callback can fail after remote redemption succeeds. In that case expire or close the old login transaction and initiate a new one with fresh state. Keep only a validated local post-login destination. Apply signed metadata or an authenticated out-of-band configuration process for SAML rollovers. For OIDC, prepublish keys, observe verifier refresh, and rehearse unknown-key flood handling. [RFC 9700](https://www.rfc-editor.org/rfc/rfc9700.html), [OIDC Discovery](https://openid.net/specs/openid-connect-discovery-1_0.html), [SAML Profiles](https://docs.oasis-open.org/security/saml/v2.0/saml-profiles-2.0-os.pdf)
+A callback can fail after remote redemption succeeds. In that case expire or close the old login transaction and initiate a new one with fresh state. Keep only a validated local post-login destination. Apply signed metadata or an authenticated out-of-band configuration process for SAML rollovers. For OIDC, publish new keys before using them. Check that verifiers refresh their keys. Test how the service handles many requests with unknown key IDs. [RFC 9700](https://www.rfc-editor.org/rfc/rfc9700.html), [OIDC Discovery](https://openid.net/specs/openid-connect-discovery-1_0.html), [SAML Profiles](https://docs.oasis-open.org/security/saml/v2.0/saml-profiles-2.0-os.pdf)
 
 ## Exchanging delegated authority
 

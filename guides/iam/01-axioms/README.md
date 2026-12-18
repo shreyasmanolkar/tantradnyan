@@ -1,6 +1,7 @@
 ---
 title: "The Mathematical & Conceptual Axioms of IAM"
 status: review
+asd_ste_reference: "Issue 9 (January 2025), consulted 2026-12-18 for plain-language guidance"
 reviewer: pending
 last_reviewed: null
 open_issues: "Independent technical review pending"
@@ -27,7 +28,7 @@ f(S, A, O, C) -> {Allow, Deny}
 | Object `O` | Target resource, including attributes and version relevant to access | Resolve the caller's locator within a trusted tenant boundary. Read authoritative object metadata | Resolve a shelf reference to the actual record and inspect its handling label |
 | Context `C` | Additional decision facts such as time, authentication strength, device status, approval, or purpose | Use trusted time and attributable, fresh evidence from named sources. Bind approvals to the actual operation | Check the current roster, escort requirement, and authorization for removal |
 
-A **principal** is an entity the system can authenticate or assign authority to. A **claim** is an assertion about an entity or event. A signature gives evidence that a key authenticated some bytes. The verifier still needs to know who controls the key, which claims the issuer may make, and when those claims expire. Database state, server routing, and time can establish inputs without separate signatures on each variable. For example, a signed role from the identity provider cannot establish a record's current owner. [NIST SP 800-162, ABAC](https://csrc.nist.gov/pubs/sp/800/162/upd2/final), [NIST SP 800-207, Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final)
+A **principal** is an entity the system can authenticate or assign authority to. A **claim** is an assertion about an entity or event. A signature gives evidence that a key authenticated some bytes. The verifier still needs to know who controls the key, which claims the issuer may make, and when those claims expire. The verifier can use database state, server routing, and time as inputs. These inputs do not each need a signature. For example, a signed role from the identity provider cannot establish a record's current owner. [NIST SP 800-162, ABAC](https://csrc.nist.gov/pubs/sp/800/162/upd2/final), [NIST SP 800-207, Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final)
 
 For this guide, let a request be allowed only when evidence validates, the tenant boundary holds, required facts are available, at least one applicable grant holds, and no applicable veto holds. Keep internal outcomes such as `NoGrant`, `ExplicitDeny`, and `Indeterminate` for diagnosis. Map them to the external enforcement decision. This is an example combining rule. Document how any chosen policy engine combines permits, vetoes, and evaluation errors.
 

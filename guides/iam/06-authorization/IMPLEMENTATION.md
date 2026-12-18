@@ -1,3 +1,8 @@
+---
+title: "Policy input, persistence and verification"
+asd_ste_reference: "Issue 9 (January 2025), consulted 2026-12-18 for plain-language guidance"
+---
+
 # Policy input, persistence and verification
 
 [Module 6](README.md) · [Evidence](RESEARCH.md) · [Master index](../README.md)
@@ -29,7 +34,7 @@ A first-access transaction can atomically create or obtain the ethical-wall sele
 
 ## Execute the policy model
 
-From the repository root run `python3 playground/iam/policies/demo.py`. The [exercise](../../../playground/iam/policies/demo.py) implements label dominance and a hybrid policy combiner over supplied facts. It verifies incomparable compartments and result semantics for missing or stale graph data, tenant mismatch, explicit veto, absent resource relationship, and unmet context or confidentiality constraints. It uses Python 3.9 or later and prints `12 assertions passed for label dominance and hybrid authorization`. It does not implement a graph service or a classifier. Pair it with the [Module 1 acceptance exercise](../01-axioms/IMPLEMENTATION.md) to see how persistence enforces a separate operation invariant.
+From the repository root, run `python3 playground/iam/policies/demo.py`. The [exercise](../../../playground/iam/policies/demo.py) implements label dominance and a hybrid policy combiner over supplied facts. It verifies incomparable compartments and result semantics for missing or stale graph data, tenant mismatch, explicit veto, absent resource relationship, and unmet context or confidentiality constraints. It uses Python 3.9 or later and prints `12 assertions passed for label dominance and hybrid authorization`. It does not implement a graph service or a classifier. Pair it with the [Module 1 acceptance exercise](../01-axioms/IMPLEMENTATION.md) to see how persistence enforces a separate operation invariant.
 
 For a production replacement of the combiner, record cohort or fixture inputs with expected outcomes. Evaluate policy changes in a shadow path with results recorded only as diagnostics. Compare expected grants, vetoes, indeterminate outcomes, and obligations independently. Test races around revocation and new content, and inspect any disagreement before promoting the policy or data model.
 

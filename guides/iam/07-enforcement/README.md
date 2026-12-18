@@ -1,6 +1,7 @@
 ---
 title: "Policy Architecture, Enforcement & Data-Layer Isolation"
 status: review
+asd_ste_reference: "Issue 9 (January 2025), consulted 2026-12-18 for plain-language guidance"
 reviewer: pending
 last_reviewed: null
 open_issues: "Independent review and database/vector integration validation pending"
@@ -37,7 +38,7 @@ Caller -> PEP -> canonical operation + evidence --+
             +-> enforce exact operation -> effect + audit outcome
 ```
 
-Do not place raw caller identifiers into a trusted subject or tenant slot. Resolve credentials under a configured profile and derive the action from a canonical handler. When a distributed PDP result crosses a trust boundary, authenticate the channel or use an authenticated decision envelope. Bind it to the subject and actor, object ID and version, canonical operation parameters, intended enforcement point, relevant revisions and expiry. A permit for one R7 version or destination gives no authority for another. If the enforcement point cannot apply a required obligation, stop the effect under the defined policy. A separate audit outcome records whether the effect actually happened.
+Do not place raw caller identifiers into a trusted subject or tenant slot. Resolve credentials under a configured profile and derive the action from a canonical handler. When a distributed PDP result crosses a trust boundary, authenticate the channel or use an authenticated decision envelope. Bind it to the subject and actor, object ID and version, canonical operation parameters, intended enforcement point, relevant revisions and expiry. A permit for one R7 version or destination gives no authority for another. If the enforcement point cannot apply a required obligation, stop the effect under the defined policy. Record separately in the audit log whether the system completed the operation.
 
 | Placement | Advantages | Failure mode and operating requirement |
 | --- | --- | --- |

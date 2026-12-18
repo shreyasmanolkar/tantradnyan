@@ -1,3 +1,8 @@
+---
+title: "Revocation state and delivery contracts"
+asd_ste_reference: "Issue 9 (January 2025), consulted 2026-12-18 for plain-language guidance"
+---
+
 # Revocation state and delivery contracts
 
 [Module 8](README.md) · [Evidence](RESEARCH.md) · [Master index](../README.md)
@@ -27,7 +32,7 @@ publish(job, observed_epoch):
 
 Map browser sessions and tokens to the narrower revocation scope so stopping one tenancy need not disable others. For a strongly ordered effect, compare the fence and authorize release in the storage boundary that can reject a stale writer. If a destination lacks such a primitive, publish a reference whose retrieval checks live authorization, or document the maximum time the destination can honor an old grant. Avoid claiming external copies are revocable.
 
-The [lease exercise](../../../playground/iam/revocation/demo.py) models an already-authenticated authority snapshot with a scope, monotonic epoch, active flag and absolute lease expiry. From the repository root run `python3 playground/iam/revocation/demo.py`. It prints `12 assertions passed for leased revocation and release fencing`. It checks stale and duplicate snapshots, reinstatement at a new epoch, expired token and lease boundaries, and cross-tenant mismatch. It uses a supplied clock and models the fence check, without simulating transport, destination transactions or true distributed latency.
+The [lease exercise](../../../playground/iam/revocation/demo.py) models an already-authenticated authority snapshot with a scope, monotonic epoch, active flag and absolute lease expiry. From the repository root, run `python3 playground/iam/revocation/demo.py`. It prints `12 assertions passed for leased revocation and release fencing`. It checks stale and duplicate snapshots, reinstatement at a new epoch, expired token and lease boundaries, and cross-tenant mismatch. It uses a supplied clock and models the fence check, without simulating transport, destination transactions or true distributed latency.
 
 ## Operational schedule
 

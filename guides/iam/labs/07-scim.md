@@ -1,16 +1,21 @@
+---
+title: "Lab 7 — SCIM Provisioning & a Sub-Five-Second Kill-Switch Target"
+asd_ste_reference: "Issue 9 (January 2025), consulted 2026-12-18 for plain-language guidance"
+---
+
 # Lab 7 — SCIM Provisioning & a Sub-Five-Second Kill-Switch Target
 
 [Lab index](README.md) · [Revocation](../08-revocation/README.md) · [Governance](../09-governance/README.md)
 
-## 1. Lab Title, Domain & First-Principles Objective
+## 1. Goal
 
 Build a tenant-scoped provisioning endpoint whose committed deactivation reaches HTTP, cached checks and open WebSocket streams. Separate source state, reliable application history, low-latency notification and proof of active authority. Establish a sub-five-second target for declared conditions and measure it at the last protected effect.
 
-## 2. The Scenario & Threat Model
+## 2. Scenario and threat model
 
 An enterprise directory disables a departed employee with an open browser session and two active WebSockets. One API pod can miss a notification. Some internal access tokens are still valid by signature and expiry. A stale connector might retry older data. Test that tenant scoping, revision checks and freshness leases prevent stale authority from being renewed.
 
-## 3. Architecture & Build Specifications
+## 3. Design and build requirements
 
 ```text
 SCIM client -> tenant provisioner -> PostgreSQL user / group + revoke outbox
@@ -27,17 +32,17 @@ SCIM client -> tenant provisioner -> PostgreSQL user / group + revoke outbox
 4. Require every HTTP request and WebSocket delivery to pass a signed-token check plus current epoch and active state under a bounded lease. Index sockets by identity scope and close or downgrade them on invalidation. For individually revoked signed tokens, store a deny entry keyed by trusted issuer and JTI in the real adapter, with retention through expiry and allowed leeway. Principal offboarding uses the epoch so the authority need not enumerate every outstanding token.
 5. Allocate a two-second lease and a periodic expiry check budget short enough to leave headroom below five seconds for scheduling, region propagation and socket close. Fetch fresh lease state from the authority under a bounded deadline. A hint does not renew freshness. Measure authoritative commit to last allowed protected request and last protected frame. Enforce within that bound on dropped events under your declared timing assumptions.
 
-## 4. Intentionally Flawed "Broken Design" Challenge
+## 4. Design problem
 
 A team marks a user revoked once Redis acknowledges publishing and assumes every WebSocket has closed. Trace the evidence for a disconnected pod and the service that sends protected frames. Identify which state that pod can trust and when it should stop if it hears nothing.
 
-## 5. Adversarial Red-Team Verification Suite
+## 5. Verification cases
 
 Run `node playground/iam/labs/07-scim/check.mjs`. It covers tenant-scoped mutation, version conflict, one durable-transition event in the model, individual-token deny behavior, socket closure after a signal and expiry under a missed signal. Time is synthetic.
 
-For integration, connect two distinct service instances and open a protected stream to each. Use your tenant-scoped client to PATCH Users with active set to false and one supported version. Issue an HTTP request with the old signed token and instrument protected frame sends. Disconnect one pod from Redis and repeat. Compare the observations to the committed outbox record and require both paths to stop within the target. Test a delayed stale event, retry after 412, and a Groups removal that changes effective authorization. Redis, PostgreSQL, real sockets and wall-clock performance were not exercised here.
+For integration, connect two distinct service instances and open a protected stream to each. Use your tenant-scoped client to send a `PATCH` request for a Users resource. Set `active` to `false` and use a supported resource version. Issue an HTTP request with the old signed token and record when the service sends protected frames. Disconnect one pod from Redis and repeat. Compare the observations to the committed outbox record and require both paths to stop within the target. Test a delayed stale event, retry after 412, and a Groups removal that changes effective authorization. Redis, PostgreSQL, real sockets and wall-clock performance were not exercised here.
 
-## 6. Reference Solution & Hardening Checklist
+## 6. Reference solution and hardening checks
 
 - Protect connector authority, reject unsupported patches, and serialize state and outbox updates. Reconcile actual target effects.
 - Use immediate hints, durable state and bounded freshness leases together. Reload state before serving after restart and close connections whose authority expires.

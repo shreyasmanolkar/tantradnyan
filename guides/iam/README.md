@@ -13,7 +13,7 @@ open_issues: "Independent technical review of Modules 1–10 and deployment-spec
 
 An engineer should be able to trace an access decision from evidence to policy to side effect, identify the authority behind every input, and explain when the system will stop honoring a credential or grant. Start with HTTP request handling, relational keys and transactions, and basic networking. The guide introduces cryptographic terms as they become necessary.
 
-The first three modules answer four questions. Which facts determine access? Who can assert each fact, and for how long? How do humans, machines, and delegated actors share a decision model? What does a cryptographic check actually establish? Modules 4–6 develop authentication, federation and policy models. Modules 7–10 cover enforcement, revocation, operational governance and four integrated architectures.
+The first three modules answer four questions. Which facts determine access? Who can assert each fact, and for how long? How do humans, machines, and delegated actors share a decision model? What does a cryptographic check establish? Modules 4–6 develop authentication, federation and policy models. Modules 7–10 cover enforcement, revocation, operational governance and four integrated architectures.
 
 Public standards establish the mechanisms. Physical examples use a fictional secure records facility to illustrate controlled entry, credential custody, visitor sponsorship, and independent approval. The examples describe general security patterns. Systems with classified or safety-critical missions require an authorized system specification and independent assurance.
 
@@ -32,15 +32,21 @@ Public standards establish the mechanisms. Physical examples use a fictional sec
 | [9. Identity Lifecycle, Provisioning & Governance (IGA)](09-governance/README.md) | Technical review pending |
 | [10. Capstone Architectural Blueprints (Putting It All Together)](10-capstones/README.md) | Technical review pending |
 
-Read in order and carry the `export(record)` example forward. Module 1 identifies its inputs, Module 2 introduces a delegated caller, and Module 3 authenticates that caller's request and bounds what its token can prove. Work through the expected outcomes by hand or translate the pseudocode into tests in an isolated application. The examples specify properties and expected results. Deployment requires choosing protocol profiles, libraries, storage guarantees, and operational budgets.
+Read the modules in order. Follow the `export(record)` example as it grows. Module 1 identifies its inputs, Module 2 introduces a delegated caller, and Module 3 authenticates that caller's request and bounds what its token can prove. Work through the expected outcomes by hand or translate the pseudocode into tests in an isolated application. The examples specify properties and expected results. Deployment requires choosing protocol profiles, libraries, storage guarantees, and operational budgets.
 
 The four capstones follow syllabus order. **A** covers a fictional classified records environment using MAC, Bell–LaPadula, compartments, PIV/CAC, and two-person integrity. **B** covers legal and financial SaaS using layered RBAC, ReBAC, ethical walls, RLS, and pre-filtered retrieval. **C** covers a workload and AI agent mesh using SPIFFE/SPIRE, mTLS, token exchange, and Cedar or OPA. **D** covers consumer and B2B2B federation using passkeys, OIDC, home realm discovery, SCIM, and an opaque-to-JWT gateway.
 
-[Official ASD-STE100 Issue 9 download page](https://asd-ste100.org/STE_downloads.html)
+## Editorial standard
+
+These guides use plain, direct English. Name the actor, give each sentence one main idea, and use the same term for the same concept. Give instructions in the order readers perform them and state what they should observe. Keep precise terms and worked examples when they help explain the system.
+
+Use Orwell’s six rules as editing questions. Does a stock figure of speech obscure the meaning? Would a shorter word work? Can you cut a word without losing information? Can you name the actor and use the active voice? Is there an everyday term with the same meaning? Would applying a rule make the explanation worse or less accurate? [George Orwell, “Politics and the English Language”](https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/)
+
+Use ASD-STE100 as guidance for clear technical prose. The repository makes no claim of formal ASD-STE100 compliance or certification. For exact vocabulary and rules, request the current official standard from the Maintenance Group. Keep the full standard and its protected dictionary out of the repository. [ASD-STE100 Maintenance Group download page](https://www.asd-ste100.org/STE_downloads.html)
 
 ## Implementation and review navigation
 
-Each module has a main chapter, a companion implementation reference, and evidence and review notes. The main chapters carry the theory, physical analogs, worked examples, and trade-offs. The implementation references extend the same records-export platform from the API and database boundary through delegated identity and credential verification.
+Each module has a main chapter, a companion implementation reference, and evidence and review notes. The main chapters explain the concepts, use physical examples to illustrate them, and show how they affect design choices. The implementation references extend the same records-export platform from the API and database boundary through delegated identity and credential verification.
 
 | Module | Implementation reference | Evidence |
 | --- | --- | --- |
@@ -55,7 +61,7 @@ Each module has a main chapter, a companion implementation reference, and eviden
 | 9 | [Lifecycle, SCIM and audit](09-governance/IMPLEMENTATION.md) | [Evidence and review notes](09-governance/RESEARCH.md) |
 | 10 | [Blueprint build and verification workbook](10-capstones/IMPLEMENTATION.md) | [Evidence and review notes](10-capstones/RESEARCH.md) |
 
-Follow the [dependency map](DEPENDENCIES.md) to connect the chapters to the runnable exercise. The [coverage and review record](REVIEW.md) records executed checks and integration work pending.
+Follow the [dependency map](DEPENDENCIES.md) to connect the chapters to the runnable exercise. See the [coverage and review record](REVIEW.md) for completed checks and pending integration tests.
 
 ## Hands-on engineering labs
 

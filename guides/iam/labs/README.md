@@ -1,8 +1,13 @@
+---
+title: "Hands-On IAM Engineering Labs"
+asd_ste_reference: "Issue 9 (January 2025), consulted 2026-12-18 for plain-language guidance"
+---
+
 # Hands-On IAM Engineering Labs
 
 [Guide index](../README.md)
 
-The labs assume familiarity with HTTP, relational keys and transactions, and a shell. The learning path starts with proof of possession and ends with revocable delegated workflows and a federated deal room. Use synthetic data and disposable infrastructure. Each lab distinguishes the executed reference component from the integration work you perform against your own build. The design puzzles ask you to trace which invariant fails, and the verification cases assert defensive outcomes.
+The labs assume familiarity with HTTP, relational keys and transactions, and a shell. The learning path starts with proof of possession and ends with revocable delegated workflows and a federated deal room. Use synthetic data and disposable infrastructure. Each lab distinguishes the executed reference component from the integration work you perform against your own build. For each design problem, identify the condition that the system fails to enforce. Use the verification cases to check whether your design enforces that condition.
 
 | Lab | Exercise |
 | --- | --- |
