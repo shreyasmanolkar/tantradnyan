@@ -56,3 +56,7 @@ Each module has a main chapter, a companion implementation reference, and eviden
 | 10 | [Blueprint build and verification workbook](10-capstones/IMPLEMENTATION.md) | [Evidence and review notes](10-capstones/RESEARCH.md) |
 
 Follow the [dependency map](DEPENDENCIES.md) to connect the chapters to the runnable exercise. The [coverage and review record](REVIEW.md) records executed checks and integration work pending.
+
+## Hands-on engineering labs
+
+[Start the IAM engineering labs](labs/README.md). Labs 1–4 build proof of possession, tenant-isolated encrypted storage, mandatory policy with signed quorum, and a relationship graph with ethical walls. Labs 5–8 extend the build with secure retrieval, delegated workloads, provisioning and revocation, and federated deal-room access.
