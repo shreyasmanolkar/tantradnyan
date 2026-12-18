@@ -1,0 +1,47 @@
+model
+  schema 1.1
+
+type user
+
+type organization
+  relations
+    define admin: [user]
+
+type client
+  relations
+    define parent: [organization]
+    define viewer: [user] or admin from parent
+
+type matter
+  relations
+    define parent: [client]
+    define assigned: [user]
+    define conflicted: [user]
+    define viewer: (assigned or viewer from parent) but not conflicted
+
+type space
+  relations
+    define parent: [matter]
+    define inherits: [matter]
+    define direct: [user]
+    define candidate: direct or viewer from inherits
+    define conflicted: conflicted from parent
+    define viewer: candidate but not conflicted
+
+type folder
+  relations
+    define parent: [space]
+    define inherits: [space]
+    define direct: [user]
+    define candidate: direct or viewer from inherits
+    define conflicted: conflicted from parent
+    define viewer: candidate but not conflicted
+
+type document
+  relations
+    define parent: [folder]
+    define inherits: [folder]
+    define owner: [user]
+    define candidate: owner or viewer from inherits
+    define conflicted: conflicted from parent
+    define viewer: candidate but not conflicted
