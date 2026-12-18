@@ -1,0 +1,19 @@
+# Learning and implementation dependencies
+
+[Master index](README.md) · [Review](REVIEW.md)
+
+```text
+Access equation -> identity namespaces -> credential and token evidence
+       |                  |                         |
+       +------ decision + effect contract <--------+
+                          |
+                    acceptance exercise
+                          |
+          protocol, storage and operating integration
+```
+
+Start with the [decision and effect contracts](01-axioms/IMPLEMENTATION.md) to identify which conditions must remain true at commit. Use the [principal store](02-principals/IMPLEMENTATION.md) to name the authorities for subject, actor and membership. Use [verifier profiles](03-cryptography/IMPLEMENTATION.md) to establish which evidence reaches that decision boundary. The [acceptance exercise](../../playground/iam/export/demo.py) requires Python 3 with the standard SQLite module and a SQLite build supporting UPSERT. The program creates an in-memory database with no external identity or storage dependencies.
+
+Continue through [authentication](04-authentication/README.md) to establish fresh user and workload evidence, then [federation](05-federation/README.md) to follow issuer and audience constraints across trust domains. Use [authorization models](06-authorization/README.md) to combine roles, relationships and context into a resource decision. The [policy exercise](../../playground/iam/policies/demo.py) requires Python 3.9 or later.
+
+Follow [policy enforcement](07-enforcement/README.md) into databases and retrieval, then [revocation](08-revocation/README.md) to define freshness and stop times. The [revocation exercise](../../playground/iam/revocation/demo.py) requires Python 3.7 or later. Use [governance](09-governance/README.md) to supply and reconcile lifecycle facts across those enforcement paths. The [four capstones](10-capstones/README.md) depend on all preceding modules. Their [verification workbook](10-capstones/IMPLEMENTATION.md) ties the component exercises to the remaining deployment checks.
