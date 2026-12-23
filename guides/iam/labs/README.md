@@ -24,3 +24,5 @@ The labs assume familiarity with HTTP, relational keys and transactions, and a s
 [Guide review and validation](../REVIEW.md)
 
 For hands-on operating-system exercises, see the [Linux IAM implementation reference](../11-linux-iam/IMPLEMENTATION.md).
+
+For hypervisor-backed workstation compartment exercises, see the [Qubes OS implementation reference](../12-qubes-os/IMPLEMENTATION.md).
