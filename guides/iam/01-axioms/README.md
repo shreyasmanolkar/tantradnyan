@@ -15,7 +15,7 @@ open_issues: "Independent technical review pending"
 
 ## 1.1 The Universal Access Equation
 
-A protected operation changes who can observe or affect something. Start with the operation, then decide which evidence gives someone authority to perform it. For a fixed policy revision and a defined view of state, write the enforcement contract as:
+A protected operation changes who can see or change something. Decide which evidence allows that operation. For one policy revision and one view of state, the contract is:
 
 ```text
 f(S, A, O, C) -> {Allow, Deny}
@@ -28,21 +28,124 @@ f(S, A, O, C) -> {Allow, Deny}
 | Object `O` | Target resource, including attributes and version relevant to access | Resolve the caller's locator within a trusted tenant boundary. Read authoritative object metadata | Resolve a shelf reference to the actual record and inspect its handling label |
 | Context `C` | Additional decision facts such as time, authentication strength, device status, approval, or purpose | Use trusted time and attributable, fresh evidence from named sources. Bind approvals to the actual operation | Check the current roster, escort requirement, and authorization for removal |
 
-A **principal** is an entity the system can authenticate or assign authority to. A **claim** is an assertion about an entity or event. A signature gives evidence that a key authenticated some bytes. The verifier still needs to know who controls the key, which claims the issuer may make, and when those claims expire. The verifier can use database state, server routing, and time as inputs. These inputs do not each need a signature. For example, a signed role from the identity provider cannot establish a record's current owner. [NIST SP 800-162, ABAC](https://csrc.nist.gov/pubs/sp/800/162/upd2/final), [NIST SP 800-207, Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final)
+A **principal** is a person or service the system can identify and give authority to. A **claim** is a statement about a person, a service, or an event. A signature shows that a key approved some bytes. It does not show who holds the key, which statements that issuer may make, or whether those statements have expired. Database rows, the server's chosen operation, and trusted time can be inputs without their own signatures. A signed role does not say who owns a record now. [NIST SP 800-162, ABAC](https://csrc.nist.gov/pubs/sp/800/162/upd2/final), [NIST SP 800-207, Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final)
 
-For this guide, let a request be allowed only when evidence validates, the tenant boundary holds, required facts are available, at least one applicable grant holds, and no applicable veto holds. Keep internal outcomes such as `NoGrant`, `ExplicitDeny`, and `Indeterminate` for diagnosis. Map them to the external enforcement decision. This is an example combining rule. Document how any chosen policy engine combines permits, vetoes, and evaluation errors.
-
-```text
-Caller -> Enforcement point : credential, request and object locator
-          Enforcement point -> Identity authority : verify or resolve subject
-          Enforcement point -> Resource store     : tenant-scoped metadata
-          Enforcement point -> Decision logic     : trusted S, A, O, C
-          Enforcement point <- Decision logic     : result, policy revision
-          Enforcement point -> Resource store     : execute only allowed effect
-          Enforcement point -> Audit pipeline     : decision and effect evidence
+```mermaid
+flowchart TD
+  Bytes["Presented bytes, for example a token"] --> Sig{"Signature valid for a known key?"}
+  Sig -->|No| Bad["Do not treat the claims as authenticated"]
+  Sig -->|Yes| Three["Still answer three questions"]
+  Three --> Who["Who controls this key?"]
+  Three --> Scope["Which claims may this issuer make?"]
+  Three --> Life["Are those claims unexpired and unrevoked?"]
+  Who --> Use["Use the claim only inside that issuer's authority"]
+  Scope --> Use
+  Life --> Use
+  Owner["Current record owner"] --> Store["Resource store, not the identity token"]
+  Route["Server-chosen operation"] --> Other["Trusted inputs that need no signature of their own"]
+  Clock["Trusted time"] --> Other
+  Store --> Other
+  Other --> Decision["Decision inputs S, A, O, C"]
+  Use --> Decision
 ```
 
-**Bind the decision to the effect.** If a record can change tenant, status, or classification between check and use, a correct decision on the old version can produce a forbidden effect. For a database-backed write, guard the effect by the relevant row version and tenant in the write transaction, and choose a consistency mechanism for external facts such as grants. For a queued export, bind the job to the approved operation and recheck mutable authority at execution and before releasing the output.
+Read the diagram from the top. A valid signature answers one question: did this key approve these bytes? The next three questions still have to be answered. The record owner, the operation, and the time come from other trusted sources.
+
+Allow a request only when all five are true: the evidence is valid, the object is in the caller's tenant, every required fact is available, at least one grant matches, and no veto matches. Keep `NoGrant`, `ExplicitDeny`, and `Indeterminate` for diagnosis. Callers see only Allow or Deny. This is one example rule. Write down how your policy engine combines grants, vetoes, and errors.
+
+```mermaid
+flowchart TD
+  Start["Request"] --> Ev{"Evidence validates?"}
+  Ev -->|No| DenyE["External Deny"]
+  Ev -->|Yes| Ten{"Object is inside the caller's tenant?"}
+  Ten -->|No| DenyT["External Deny"]
+  Ten -->|Yes| Facts{"Every required fact is available?"}
+  Facts -->|No| Ind["Internal Indeterminate"]
+  Ind --> DenyI["External Deny"]
+  Facts -->|Yes| Veto{"An applicable veto holds?"}
+  Veto -->|Yes| Ex["Internal ExplicitDeny"]
+  Ex --> DenyV["External Deny"]
+  Veto -->|No| Grant{"At least one applicable grant holds?"}
+  Grant -->|No| Ng["Internal NoGrant"]
+  Ng --> DenyG["External Deny"]
+  Grant -->|Yes| Allow["External Allow, with policy revision"]
+```
+
+Each failed check stops the request. A bad credential or the wrong tenant is not reported as a missing grant. Callers see Allow or Deny. Operators keep the internal name: nothing allowed it, a rule forbade it, or the check could not finish.
+
+| What happened | Internal outcome | External decision | What to inspect |
+| --- | --- | --- | --- |
+| Credential, issuer, or expiry check failed | Reject before policy | Deny | Issuer, key, audience, lifetime |
+| Locator resolved outside the caller's tenant | Reject before policy | Deny | Tenant on the locator and on the row |
+| A required fact was missing or its source failed | `Indeterminate` | Deny | Which fact, its age, and whether the source was reachable |
+| A veto matched this subject, action, and object | `ExplicitDeny` | Deny | Veto scope and whether a grant also matched |
+| Facts were present and no veto matched, but no grant did | `NoGrant` | Deny | Grant scope, action name, and object attributes |
+| One or more grants matched and no veto matched | Permit | Allow | Policy revision recorded with the effect |
+
+Another engine may treat grants, vetoes, and errors differently. Record that rule beside this table before you rely on it. The effect runs only on Allow.
+
+```mermaid
+sequenceDiagram
+  participant Caller
+  participant EP as Enforcement point
+  participant Id as Identity authority
+  participant Store as Resource store
+  participant Logic as Decision logic
+  participant Audit as Audit pipeline
+  Caller->>EP: Credential, request, object locator
+  EP->>Id: Verify or resolve subject S
+  EP->>Store: Tenant-scoped metadata for O
+  Note over EP: Derive action A and context C on the server
+  EP->>Logic: Trusted S, A, O, C
+  Logic-->>EP: Allow or Deny, plus policy revision
+  alt Allow
+    EP->>Store: Execute only the allowed effect
+  else Deny
+    EP->>Store: Do not execute the effect
+  end
+  EP->>Audit: Decision and the effect that actually occurred
+```
+
+The caller sends a credential and a locator. The server turns those into a trusted subject, action, object, and context, then asks for a decision. Only the enforcement point both decides and performs the effect. Audit records the decision and the effect separately. An Allow that never ran is not an export.
+
+**Bind the decision to the effect.** The record can change tenant, status, or classification after the check. A correct Allow on the old version can then cause a forbidden change. For a database write, update the row only if the tenant and version are still the ones you checked, in the same transaction. Choose how grants stored outside that database stay consistent. For a queued export, bind the job to the approved operation. Check mutable authority again when the job runs, and again before the output is released.
+
+```mermaid
+flowchart LR
+  subgraph Gap["Check and effect are different moments"]
+    V12["Decision on version 12 in tenant T1"] --> Wait["Time passes"]
+    Wait --> Move["Row is now version 13, another tenant, or a higher classification"]
+    Move --> Bad["Writing from the old Allow changes the new row"]
+  end
+```
+
+```mermaid
+flowchart TD
+  Read["Read tenant T1 and version 12 inside the transaction"] --> Decide["Evaluate S, A, O, C"]
+  Decide -->|Deny| Stop["Roll back and write no effect"]
+  Decide -->|Allow| Write["Update only where tenant and version are still T1 and 12"]
+  Write --> Lost{"Row still matched?"}
+  Lost -->|No| Stop2["Write matches zero rows; treat as a new decision, not a success"]
+  Lost -->|Yes| Ext{"External facts such as grants still consistent with the chosen mechanism?"}
+  Ext -->|No| Stop3["Abort or compensate under that mechanism"]
+  Ext -->|Yes| Done["Commit the effect and the decision record together"]
+```
+
+The write condition is the guard. If the row moved, the update changes nothing. A grant in another database is not locked with the row. Read it in the same transaction when you can. Otherwise check it again and deny the write if the check fails.
+
+```mermaid
+flowchart TD
+  Approve["Allow names subject, tenant, record, version, operation, and destination"] --> Job["Queue a job bound to that exact operation"]
+  Job --> Run["Worker starts"]
+  Run --> Recheck1{"Version and mutable authority still permit this operation?"}
+  Recheck1 -->|No| Hold["Do not produce the output"]
+  Recheck1 -->|Yes| Build["Build the output"]
+  Build --> Recheck2{"Same checks still hold immediately before release?"}
+  Recheck2 -->|No| Drop["Discard the output and record the suppression"]
+  Recheck2 -->|Yes| Release["Release only to the approved destination, once"]
+```
+
+The job may do only the approved operation. Membership, classification, and destination can change while it waits, so the worker checks again at start and again before release. A retry uses an idempotency key so the output is delivered once.
 
 ## 1.2 The 5 As Lifecycle
 
