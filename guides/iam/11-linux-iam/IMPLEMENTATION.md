@@ -166,7 +166,7 @@ sudo rm /srv/iam11-lab/records/new
 
 **Changes.** Run `sudo visudo -f /etc/sudoers.d/iam11-lab` and enter this rule.
 
-```sudoers
+```text
 iamlab_ada ALL = (iamlab_svc) PASSWD: /usr/bin/id ""
 ```
 

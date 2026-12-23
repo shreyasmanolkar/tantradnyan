@@ -410,3 +410,5 @@ Use the same R7 fixture throughout. Assume a local ACL-capable filesystem, ordin
 4. **Evidence and withdrawal.** Correlate source leaver revision, host policy and refresh evidence, SSH results and process termination. Probe both new and existing access and record the elapsed time and residual exposure. A directory acknowledgement proves a source change. Closure requires evidence at the host effect boundary.
 
 [Implementation reference](IMPLEMENTATION.md) · [Evidence and review notes](RESEARCH.md) · [Master index](../README.md)
+
+[Continue to Module 12](../12-qubes-os/README.md)
