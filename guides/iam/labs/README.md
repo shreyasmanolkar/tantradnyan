@@ -22,3 +22,5 @@ The labs assume familiarity with HTTP, relational keys and transactions, and a s
 | [8. B2B2B Federation & Contextual Step-Up](08-federation.md) | Scoped partner login, contextual policy and gated document release | The runnable references use Node's standard library and include SQL, Rego and OpenFGA artifacts where relevant. Node checks were executed with v26.7.0. Lab 1 bound an ephemeral loopback socket. External service, hardware, and browser integrations need verification in the learner's environment. A passing test suite establishes the named invariants under its fixtures and fault schedules. Production release also requires dependency review, interoperability tests, secure operations and independent review.
 
 [Guide review and validation](../REVIEW.md)
+
+For hands-on operating-system exercises, see the [Linux IAM implementation reference](../11-linux-iam/IMPLEMENTATION.md).
