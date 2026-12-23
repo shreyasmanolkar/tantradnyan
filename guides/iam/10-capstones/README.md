@@ -169,3 +169,5 @@ Org directory -> tenant SCIM ---------+             v
 Measure passkey and federated login completion separately, tenant-switch and callback isolation, time to stop all affected sessions, and SCIM drift and duplicate-account rates. A shared RP ID and centralized gateway ease some flows while expanding their operational impact. Segment trust configuration and rehearse gateway, signing key and provider failure in representative tenants.
 
 > **Capstone anti-patterns.** Conflating clearance with compartment access, letting vector results outrun case policy, treating an agent as its initiating user, and granting tenant authority from federation hints each suppress an independent check required by the design.
+
+[Continue to Module 11](../11-linux-iam/README.md)
