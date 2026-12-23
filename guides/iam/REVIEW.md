@@ -19,6 +19,7 @@ Status **review**. Authoring review by Codex on 2026-12-18. Independent IAM and 
 | 8.1–8.3 | Edge and internal sessions, effect-time fences, revocation windows, WebSockets and SSF/CAEP | Test live events, races, partitions and stop latency. Sub-second latency remains a target, with no benchmark claim |
 | 9.1–9.3 | Source-of-truth and transition ownership, SCIM vs. JIT, reviews, PAM, dual control and independently anchored audit | Verify real connectors, leaver closure, emergency drills, retention and restore |
 | 10 A–D | Four end-to-end designs cover credential issuance, policy, enforcement, revocation, governance and failure schedules | Run integrated workbook checks. Obtain independent architecture review and deployment-specific assurance |
+| 11.1–11.14 | Linux account resolution, authentication, task credentials, DAC and ACLs, privilege delegation, SELinux and AppArmor, systemd service identity, container mapping, enterprise lifecycle and audit. Eight traces connect authorization inputs to kernel effects. | Independent Linux security review and full VM exercises, including PAM, sudo and exec transitions, MAC, systemd and audit. Verify rootless OCI and online and offline enterprise revocation. |
 
 ## Execution evidence
 
@@ -29,6 +30,10 @@ From the repository root, `python3 playground/iam/policies/demo.py` exited succe
 From the repository root, `python3 playground/iam/revocation/demo.py` exited successfully and printed `12 assertions passed for leased revocation and release fencing`. It uses a supplied clock and already-authenticated snapshots, and exercises no network or destination transaction.
 
 The navigation check covered internal Markdown file targets, code fences, trailing whitespace, section order and presence of all ten modules. Evidence notes describe which sources establish mechanisms and which claims depend on the example's own policy. The publication state stays at review until the independent technical review is recorded.
+
+### Linux IAM validation
+
+The [Module 11 execution record](11-linux-iam/RESEARCH.md#execution-evidence) lists the Linux checks performed in the workspace sandbox and the VM and enterprise checks still required.
 
 ## Engineering lab validation
 

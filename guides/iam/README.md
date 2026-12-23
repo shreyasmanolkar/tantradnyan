@@ -6,14 +6,14 @@ technical_scope_as_of: "2026-12-18. Versioned standards and protocol references 
 asd_ste_reference: "Issue 9 (January 2025), consulted 2026-12-18 for plain-language guidance"
 reviewer: pending
 last_reviewed: null
-open_issues: "Independent technical review of Modules 1–10 and deployment-specific integration validation pending."
+open_issues: "Independent technical review of Modules 1–11 and deployment-specific integration validation pending."
 ---
 
 # IAM 101: First-Principles Foundations Guide
 
 An engineer should be able to trace an access decision from evidence to policy to side effect, identify the authority behind every input, and explain when the system will stop honoring a credential or grant. Start with HTTP request handling, relational keys and transactions, and basic networking. The guide introduces cryptographic terms as they become necessary.
 
-The first three modules answer four questions. Which facts determine access? Who can assert each fact, and for how long? How do humans, machines, and delegated actors share a decision model? What does a cryptographic check establish? Modules 4–6 develop authentication, federation and policy models. Modules 7–10 cover enforcement, revocation, operational governance and four integrated architectures.
+The first three modules answer four questions. Which facts determine access? Who can assert each fact, and for how long? How do humans, machines, and delegated actors share a decision model? What does a cryptographic check establish? Modules 4–6 develop authentication, federation and policy models. Modules 7–10 cover enforcement, revocation, operational governance and four integrated architectures. Module 11 applies these ideas to Linux host access, service isolation and enterprise operations.
 
 Public standards establish the mechanisms. Physical examples use a fictional secure records facility to illustrate controlled entry, credential custody, visitor sponsorship, and independent approval. The examples describe general security patterns. Systems with classified or safety-critical missions require an authorized system specification and independent assurance.
 
@@ -31,6 +31,7 @@ Public standards establish the mechanisms. Physical examples use a fictional sec
 | [8. Session Management, State & Distributed Revocation](08-revocation/README.md) | Technical review pending |
 | [9. Identity Lifecycle, Provisioning & Governance (IGA)](09-governance/README.md) | Technical review pending |
 | [10. Capstone Architectural Blueprints (Putting It All Together)](10-capstones/README.md) | Technical review pending |
+| [11. Linux IAM: From Login to Kernel Enforcement](11-linux-iam/README.md) | Technical review pending |
 
 Read the modules in order. Follow the `export(record)` example as it grows. Module 1 identifies its inputs, Module 2 introduces a delegated caller, and Module 3 authenticates that caller's request and bounds what its token can prove. Work through the expected outcomes by hand or translate the pseudocode into tests in an isolated application. The examples specify properties and expected results. Deployment requires choosing protocol profiles, libraries, storage guarantees, and operational budgets.
 
@@ -46,7 +47,7 @@ Use ASD-STE100 as guidance for clear technical prose. The repository makes no cl
 
 ## Implementation and review navigation
 
-Each module has a main chapter, a companion implementation reference, and evidence and review notes. The main chapters explain the concepts, use physical examples to illustrate them, and show how they affect design choices. The implementation references extend the same records-export platform from the API and database boundary through delegated identity and credential verification.
+Each module has a main chapter, a companion implementation reference, and evidence and review notes. The main chapters explain the concepts, use physical examples to illustrate them, and show how they affect design choices. The implementation references extend the same records-export platform from the API and database boundary through delegated identity and credential verification. Module 11 follows the platform onto a Linux host and provides disposable-VM exercises.
 
 | Module | Implementation reference | Evidence |
 | --- | --- | --- |
@@ -60,6 +61,7 @@ Each module has a main chapter, a companion implementation reference, and eviden
 | 8 | [Revocation state and delivery](08-revocation/IMPLEMENTATION.md) | [Evidence and review notes](08-revocation/RESEARCH.md) |
 | 9 | [Lifecycle, SCIM and audit](09-governance/IMPLEMENTATION.md) | [Evidence and review notes](09-governance/RESEARCH.md) |
 | 10 | [Blueprint build and verification workbook](10-capstones/IMPLEMENTATION.md) | [Evidence and review notes](10-capstones/RESEARCH.md) |
+| 11 | [Linux IAM implementation and verification exercises](11-linux-iam/IMPLEMENTATION.md) | [Evidence and review notes](11-linux-iam/RESEARCH.md) |
 
 Follow the [dependency map](DEPENDENCIES.md) to connect the chapters to the runnable exercise. See the [coverage and review record](REVIEW.md) for completed checks and pending integration tests.
 
