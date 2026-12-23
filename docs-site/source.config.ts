@@ -46,7 +46,7 @@ export const { docs, meta } = defineDocs({
         topic: z.string().optional(),
         audience: z.string().optional(),
         prerequisites: z.union([z.array(z.string()), z.string()]).optional(),
-        last_reviewed: metadataDate.optional(),
+        last_reviewed: metadataDate.nullish().transform((value) => value ?? undefined),
         technical_scope_as_of: z.string().optional(),
         asd_ste_reference: z.string().optional(),
         reviewer: z.string().optional(),

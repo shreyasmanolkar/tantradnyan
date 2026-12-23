@@ -9,6 +9,9 @@ const withMDX = createMDX();
 const config = {
   outputFileTracingRoot: repoRoot,
   reactStrictMode: true,
+  experimental: {
+    agentUpgrade: 'security',
+  },
   async rewrites() {
     return [
       {
