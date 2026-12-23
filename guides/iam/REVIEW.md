@@ -20,6 +20,7 @@ Status **review**. Authoring review by Codex on 2026-12-18. Independent IAM and 
 | 9.1–9.3 | Source-of-truth and transition ownership, SCIM vs. JIT, reviews, PAM, dual control and independently anchored audit | Verify real connectors, leaver closure, emergency drills, retention and restore |
 | 10 A–D | Four end-to-end designs cover credential issuance, policy, enforcement, revocation, governance and failure schedules | Run integrated workbook checks. Obtain independent architecture review and deployment-specific assurance |
 | 11.1–11.14 | Linux account resolution, authentication, task credentials, DAC and ACLs, privilege delegation, SELinux and AppArmor, systemd service identity, container mapping, enterprise lifecycle and audit. Eight traces connect authorization inputs to kernel effects. | Independent Linux security review and full VM exercises, including PAM, sudo and exec transitions, MAC, systemd and audit. Verify rootless OCI and online and offline enterprise revocation. |
+| 12.1–12.14 | Xen and Dom0, qube identity and storage, trust compartment design, qrexec, device and network assignment, platform comparison, enterprise PAW design and recovery. Eight scenarios trace boundary assumptions and authorized effects. | Independent Qubes/Xen and IAM review. Run live qrexec, network, disposable, device and backup exercises on a dedicated Qubes 4.3 test system and validate enterprise integrations. |
 
 ## Execution evidence
 
@@ -34,6 +35,10 @@ The navigation check covered internal Markdown file targets, code fences, traili
 ### Linux IAM validation
 
 The [Module 11 execution record](11-linux-iam/RESEARCH.md#execution-evidence) lists the Linux checks performed in the workspace sandbox and the VM and enterprise checks still required.
+
+### Qubes OS validation
+
+The [Module 12 execution record](12-qubes-os/RESEARCH.md#execution-evidence) records offline qrexec parser checks, documentation validation and the live Qubes and hardware checks still required.
 
 ## Engineering lab validation
 
