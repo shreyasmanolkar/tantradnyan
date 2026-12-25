@@ -364,3 +364,5 @@ Central configuration, asset inventory, managed VPN, endpoint detection, DLP, SI
 **Threat and identity.** A phishing attack compromises corporate email or the personal identity. The administrative account has separate authentication and approval. **Boundary and mechanism.** The PAW qube has no everyday mail tooling, uses a controlled route and keeps privileged credentials within its assigned workflow. **Decision and channel.** The operator selects the labeled admin qube. A bastion and IdP independently enforce privileged admission and authorize each operation as designed. **Failure and residual risk.** A persuaded operator can still approve a bad request, and the admin qube or shared desktop can be compromised. **Recovery.** Suspend privileges, revoke credentials and terminate remote sessions, then review authoritative remote activity before reissuing access.
 
 [Implementation reference](IMPLEMENTATION.md) · [Evidence and review notes](RESEARCH.md) · [Master index](../README.md)
+
+[Next module. Trace a signed request from the administration compartment into AWS IAM](../13-aws-iam/README.md)
