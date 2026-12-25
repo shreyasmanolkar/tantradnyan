@@ -26,3 +26,5 @@ The labs assume familiarity with HTTP, relational keys and transactions, and a s
 For hands-on operating-system exercises, see the [Linux IAM implementation reference](../11-linux-iam/IMPLEMENTATION.md).
 
 For hypervisor-backed workstation compartment exercises, see the [Qubes OS implementation reference](../12-qubes-os/IMPLEMENTATION.md).
+
+Continue with the [AWS IAM implementation workbook](../13-aws-iam/IMPLEMENTATION.md) for a local signed records service and disposable-account comparisons.
