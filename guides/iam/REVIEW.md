@@ -21,6 +21,7 @@ Status **review**. Authoring review by Codex on 2026-12-18. Independent IAM and 
 | 10 A–D | Four end-to-end designs cover credential issuance, policy, enforcement, revocation, governance and failure schedules | Run integrated workbook checks. Obtain independent architecture review and deployment-specific assurance |
 | 11.1–11.14 | Linux account resolution, authentication, task credentials, DAC and ACLs, privilege delegation, SELinux and AppArmor, systemd service identity, container mapping, enterprise lifecycle and audit. Eight traces connect authorization inputs to kernel effects. | Independent Linux security review and full VM exercises, including PAM, sudo and exec transitions, MAC, systemd and audit. Verify rootless OCI and online and offline enterprise revocation. |
 | 12.1–12.14 | Xen and Dom0, qube identity and storage, trust compartment design, qrexec, device and network assignment, platform comparison, enterprise PAW design and recovery. Eight scenarios trace boundary assumptions and authorized effects. | Independent Qubes/Xen and IAM review. Run live qrexec, network, disposable, device and backup exercises on a dedicated Qubes 4.3 test system and validate enterprise integrations. |
+| [13.1–13.30](13-aws-iam/README.md) | Principal, credential and decision paths, service metadata, organization controls, reference APIs and persistence, local records service, 18 AWS exercises and ten cases. | Independent AWS policy, database, credential and distributed systems review. Compare with sandbox decisions, including same-account paths, federation, withdrawal and service-specific behavior. |
 
 ## Execution evidence
 
@@ -43,3 +44,7 @@ The [Module 12 execution record](12-qubes-os/RESEARCH.md#execution-evidence) rec
 ## Engineering lab validation
 
 The [lab index](labs/README.md) links the first four build exercises and their checks. Node v26.7.0 passed seven HTTP proof and code checks, six envelope assertions, six quorum assertions, and nine relationship and disclosure assertions. The HTTP test listened on a temporary IPv4 loopback port. The core proofs use software keys. PostgreSQL integration, browser and authenticator behavior, OPA evaluation, and OpenFGA serving were specified for the learner's environment and were not executed here. The four later labs also passed their Node v26.7.0 executable reference checks for scoped retrieval and citations, delegated claims and mid-batch stop, SCIM state and missed-signal handling, and partner step-up and release checks. Their pgvector, actual model, mTLS/RFC 8693 issuer, SCIM HTTP, Redis, WebSocket, OIDC, WebAuthn, network and PDF integration procedures remain unexecuted here. The revocation test uses a simulated clock. Measure elapsed revocation time in a live integration.
+
+### AWS IAM validation
+
+[Module 13 evidence](13-aws-iam/RESEARCH.md) covers the local signing comparison, nine TypeScript stages, loopback HTTP and embedded PostgreSQL constraints. The AWS worksheet, fault schedules and full management adapter await separate validation.
